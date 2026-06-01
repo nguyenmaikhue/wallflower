@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wallflower</title>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="icon" type="image/png" href="asset/setting-button.webp">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  </head>
+
+  <body>
+
+<div id="webcam-notice" class="custom-modal">
+  <div class="modal-content">
+    <h2 class="modal-title">A small request...</h2>
+    <p class="modal-text">
+      this experience uses your webcam to track your presence in the room. 
+      your video stays on the browser and is not saved anywhere else. <strong>100%</strong> private.
+    </p>
+    <button id="webcam-accept" class="modal-btn">I understand</button>
+  </div>
+</div>
+
+    <img id="scene1-bg-gif" src="asset/bg-scene1.gif" class="scene-bg-image">
+
+    <div id="intro-overlay" aria-live="polite">
+      <section id="intro-titlecard" class="intro-screen">
+        <div class="intro-hero">
+          <img class="intro-hero-img intro-hero-img--one" src="asset/intro-crowd1.webp" alt="crowd silhouette scene">
+          <img class="intro-hero-img intro-hero-img--two" src="asset/intro-crowd2.webp" alt="crowd silhouette scene alternate">
+          <img class="intro-hero-light" src="asset/intro-light.webp" alt="window light overlay">
+        </div>
+        <div class="intro-title-wrap">
+          <h1 class="intro-title">Wallflower</h1>
+          <div class="intro-subtitle-row">
+            <p class="intro-subtitle">use headphones for better experience.</p>
+            <p class="intro-guide">press any key to continue</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="intro-lines" class="intro-screen" hidden>
+        <!--background-->
+        <img class="scene-bg-image" src="asset/bg-line.webp" alt="" aria-hidden="true">
+        <div class="intro-copy-wrap">
+          <div class="intro-line-slide active">
+            <p class="intro-line typewriter-animation">Maybe you've been here before.</p>
+          </div>
+          <div class="intro-line-slide">
+            <p class="intro-line">A room full of people.</p>
+          </div>
+          <div class="intro-line-slide">
+            <p class="intro-line">Loud enough to fade into.</p>
+          </div>
+          <p class="intro-note">*press any key to continue</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="outro-overlay" aria-live="polite" hidden>
+      <!--background-->
+      <img class="scene-bg-image" src="asset/bg-line.webp" alt="" aria-hidden="true">
+      <section class="outro-screen">
+        <div class="outro-copy-wrap">
+          <div class="slide active">
+            <p class="slide-text typewriter-animation">Your eyes met.</p>
+          </div>
+          <div class="slide">
+            <p class="slide-text typewriter-animation">
+              <span class="hover-swap">
+                <span class="word nothing">Nothing</span>
+                <span class="word something">Something</span>
+              </span>
+              <span class="suffix"> happened.</span>
+            </p>
+          </div>
+          <div class="slide">
+            <p class="slide-text typewriter-animation">It’s okay that you don’t know her.</p>
+          </div>
+          <div class="slide">
+            <p class="slide-text typewriter-animation">She was there. You were there.</p>
+          </div>
+          <div class="slide">
+            <p class="slide-text typewriter-animation">You both knew.</p>
+          </div>
+          <div class="slide">
+            <p class="slide-text typewriter-animation">And somehow, that was enough.</p>
+          </div>
+        </div>
+        <p class="outro-note">*press any key to continue</p>
+      </section>
+    </div>
+
+    <div id="scene2-overlays" aria-hidden="true">
+      <img id="scene2-girl" src="asset/girl.webp" alt="">
+      <img id="scene2-cat-hair" class="scene2-detail" src="asset/cat%20hair.webp" alt="">
+      <img id="scene2-screen1" class="scene2-detail scene2-screen" src="asset/screen1.webp" alt="">
+      <img id="scene2-screen2" class="scene2-detail scene2-screen" src="asset/screen2.webp" alt="">
+      <img id="scene2-screen3" class="scene2-detail scene2-screen" src="asset/screen3.webp" alt="">
+      <img id="scene2-earphone" class="scene2-detail" src="asset/earphone.webp" alt="">
+      <img id="scene2-pant-scuff-left" class="scene2-detail" src="asset/pant%20scuff.webp" alt="">
+      <img id="scene2-pant-scuff-right" class="scene2-detail" src="asset/pant%20scuff.webp" alt="">
+      <img id="scene2-pant-stain" class="scene2-detail" src="asset/pant%20stain.webp" alt="">
+      <img id="scene2-cup" src="asset/cup.webp" alt="">
+      <img id="scene2-hair" src="asset/hair.webp" alt="">
+    </div>
+    <div id="scene2-subtitle" aria-live="polite" aria-atomic="true"></div>
+
+    <button id="settings-fab" type="button" aria-label="Open guide and settings">
+      <img
+        class="settings-fab-image"
+        src="asset/setting-button.webp"
+        alt=""
+        aria-hidden="true"
+      />
+    </button>
+    <div id="settings-backdrop" hidden></div>
+    <section
+      id="settings-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-title"
+      hidden
+    >
+      <img
+        class="settings-panel-art"
+        src="asset/setting-panel.webp"
+        alt=""
+        aria-hidden="true"
+      />
+      <button class="settings-close" id="settings-close" type="button" aria-label="Close guide">x</button>
+      <div class="settings-panel-content">
+        <h2 class="settings-title" id="settings-title">IN THIS PARTY...</h2>
+        <div class="settings-slider-group">
+          <div class="settings-slider-row">
+            <label for="settings-slider-music">Music</label>
+            <input
+              id="settings-slider-music"
+              type="range"
+              min="0"
+              max="100"
+              value="48"
+              data-track="music"
+              aria-label="Music volume"
+            />
+          </div>
+          <div class="settings-slider-row">
+            <label for="settings-slider-uiFeedback">SFX</label>
+            <input
+              id="settings-slider-uiFeedback"
+              type="range"
+              min="0"
+              max="100"
+              value="62"
+              data-track="uiFeedback"
+              aria-label="SFX volume"
+            />
+          </div>
+          <div class="settings-slider-row">
+            <label for="settings-slider-crowdChatter">Crowd</label>
+            <input
+              id="settings-slider-crowdChatter"
+              type="range"
+              min="0"
+              max="100"
+              value="36"
+              data-track="crowdChatter"
+              aria-label="Crowd volume"
+            />
+          </div>
+        </div>
+        <hr class="settings-divider" />
+        <h3 class="settings-subtitle">A few things to remember</h3>
+        <div class="settings-copy">
+          <p>This space is explored at your own pace. Make sure to sit somewhere with high visibility, so the webcam can see you.</p>
+          <p>Explore the crowd. Hover or click on things that catches your eyes.</p>
+          <p>Sometimes, the smallest details may say the most.</p>
+        </div>
+      </div>
+    </section>
+
+    <script src="intro.js"></script>
+    <script src="scene1.js"></script>
+    <script src="scene2.js"></script>
+    <script src="outro.js"></script>
+    <script src="setting.js"></script>
+  </body>
+</html>
